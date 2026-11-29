@@ -148,7 +148,10 @@ export default async function Home() {
           <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {skillGroups.map((group) => (
-              <div key={group.name} className="space-y-3">
+              <div
+                key={group.name}
+                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60"
+              >
                 <h3 className="text-xl font-medium">{group.name}</h3>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((skill) => (
