@@ -40,9 +40,9 @@
     "website": ""
   },
   "skills": {
-    "languages": ["PHP", "JavaScript", "HTML/CSS", "SQL", "C#", "Python"],
-    "frameworks": ["CodeIgniter 4", "jQuery", "AJAX"],
-    "databases": ["MySQL"],
+    "frontend": ["HTML/CSS", "JavaScript", "jQuery", "AJAX"],
+    "backend": ["PHP", "CodeIgniter 4", "Python", "C#", "Java", "REST APIs"],
+    "databases": ["SQL", "MySQL"],
     "tools": ["Git", "VS Code", "XAMPP"]
   },
   "projects": [

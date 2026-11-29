@@ -24,6 +24,12 @@ import Image from "next/image";
 export default async function Home() {
   const data = await getJSONData();
   const posts = await getBlogPosts();
+  const skillGroups = [
+    { name: "Frontend", items: data.skills.frontend },
+    { name: "Backend", items: data.skills.backend },
+    { name: "Databases", items: data.skills.databases },
+    { name: "Tools", items: data.skills.tools },
+  ].filter((group) => group.items.length > 0);
 
   return (
     <main>
@@ -132,6 +138,27 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* Skills Section */}
+      {skillGroups.length > 0 && (
+        <section className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20">
+          <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillGroups.map((group) => (
+              <div key={group.name} className="space-y-3">
+                <h3 className="text-xl font-medium">{group.name}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <Badge key={skill} variant="secondary">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Projects Section */}
       <section
