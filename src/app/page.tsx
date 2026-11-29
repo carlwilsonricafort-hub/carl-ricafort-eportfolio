@@ -141,7 +141,10 @@ export default async function Home() {
 
       {/* Skills Section */}
       {skillGroups.length > 0 && (
-        <section className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20">
+        <section
+          id="skills"
+          className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+        >
           <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {skillGroups.map((group) => (
