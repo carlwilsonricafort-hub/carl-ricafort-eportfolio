@@ -36,7 +36,7 @@ export default async function Home() {
       {/* Banner Section */}
       <section
         id="home"
-        className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+        className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12">
           <div className="w-1/2 mx-auto lg:w-1/3">
@@ -102,7 +102,7 @@ export default async function Home() {
       {/* Experience Section */}
       <section
         id="experience"
-        className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+        className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <h2 className="font-bold text-3xl md:text-5xl mb-12">
           Achievements & Certifications
@@ -143,7 +143,7 @@ export default async function Home() {
       {skillGroups.length > 0 && (
         <section
           id="skills"
-          className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
         >
           <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -169,7 +169,7 @@ export default async function Home() {
       {/* Projects Section */}
       <section
         id="projects"
-        className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+        className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <h2 className="font-bold text-3xl md:text-5xl mb-12">Projects</h2>
         <div className="grid grid-cols-1 gap-4 lg:gap-6">
@@ -230,7 +230,7 @@ export default async function Home() {
       {/* Education Section */}
       <section
         id="education"
-        className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+        className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <h2 className="font-bold text-3xl md:text-5xl mb-12">Education</h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">

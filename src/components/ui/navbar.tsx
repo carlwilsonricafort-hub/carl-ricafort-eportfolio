@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
+import { Sheet, SheetTrigger, SheetContent, SheetClose } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { JSX, SVGProps } from "react";
 import { getJSONData } from "@/lib/serverUtils";
@@ -44,13 +44,14 @@ export default async function Navbar() {
             <div className="grid gap-6 p-6">
               <ThemeToggler />
               {data.visual.navbar.links.map((item) => (
-                <Link
-                  href={item.path}
-                  key={item.path}
-                  className="text-sm transition-colors text-gray-350 hover:text-primary dark:hover:text-gray-50"
-                >
-                  {item.label}
-                </Link>
+                <SheetClose asChild key={item.path}>
+                  <Link
+                    href={item.path}
+                    className="text-sm transition-colors text-gray-350 hover:text-primary dark:hover:text-gray-50"
+                  >
+                    {item.label}
+                  </Link>
+                </SheetClose>
               ))}
             </div>
           </SheetContent>
