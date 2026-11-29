@@ -41,9 +41,11 @@ export default async function Home() {
               alt="Carl Wilson U. Ricafort"
               className="mx-auto aspect-square overflow-hidden object-cover object-center rounded-full [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
             />
-            <p className="mt-3 text-center text-base md:text-lg font-medium text-muted-foreground">
-              Web Developer • Systems &amp; Game Builder
-            </p>
+            {data.personalInfo.title && (
+              <p className="mt-3 text-center text-base md:text-lg font-medium text-muted-foreground">
+                {data.personalInfo.title}
+              </p>
+            )}
           </div>
           <div className="w-full lg:w-2/3 space-y-4">
             <div className="space-y-2">
