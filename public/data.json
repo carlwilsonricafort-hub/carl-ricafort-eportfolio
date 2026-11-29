@@ -3,6 +3,10 @@
     "navbar": {
       "links": [
         {
+          "label": "Home",
+          "path": "#home"
+        },
+        {
           "label": "Achievements",
           "path": "#experience"
         },
