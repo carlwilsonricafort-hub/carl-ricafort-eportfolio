@@ -83,34 +83,19 @@
     },
     {
       "id": "4",
-      "title": "SocialBook",
-      "description": "A web-based social media application featuring user authentication, user profiles, post creation, and interactive feeds built with CodeIgniter 4.",
-      "technologies": [
-        "PHP",
-        "CodeIgniter 4",
-        "JavaScript",
-        "HTML/CSS",
-        "MySQL"
-      ],
-      "live_url": "https://carlwilsonricafort-hub.github.io/SocialBook/",
-      "code_repo_url": "https://github.com/carlwilsonricafort-hub/SocialBook",
-      "cover": "/assets/SB.png"
-    },
-    {
-      "id": "5",
       "title": "Student Payment Portal",
       "description": "A web portal for managing student payments using a PHP REST API, PayPal Sandbox integration, and MySQL CRUD operations.",
       "technologies": ["PHP", "MySQL", "REST API", "PayPal Sandbox"],
-      "live_url": "https://carlwilsonricafort-hub.github.io/scholar-sync/",
+      "live_url": "",
       "code_repo_url": "https://github.com/carlwilsonricafort-hub/scholar-sync",
       "cover": "/assets/Ssync.png"
     },
     {
-      "id": "6",
+      "id": "5",
       "title": "Nexus Auth",
       "description": "A web-based user authentication system featuring registration, login, and Google OAuth 2.0 integration.",
       "technologies": ["PHP", "Google OAuth 2.0", "JavaScript", "HTML/CSS"],
-      "live_url": "https://carlwilsonricafort-hub.github.io/nexus-auth/",
+      "live_url": "",
       "code_repo_url": "https://github.com/carlwilsonricafort-hub/nexus-auth",
       "cover": "/assets/nextauth.png"
     }
