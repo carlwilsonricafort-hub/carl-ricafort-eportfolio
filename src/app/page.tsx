@@ -105,7 +105,7 @@ export default async function Home() {
         className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <h2 className="font-bold text-3xl md:text-5xl mb-12">
-          Achievements & Certifications
+          Certifications
         </h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
           {data.workExperience.map((exp) => (
@@ -244,6 +244,13 @@ export default async function Home() {
                 {ed.startDate} - {ed.endDate}
               </div>
               <p className="mt-2 text-sm text-gray-500">{ed.description}</p>
+              {ed.highlights && ed.highlights.length > 0 && (
+                <ul className="text-gray-500 text-sm list-disc pl-4">
+                  {ed.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

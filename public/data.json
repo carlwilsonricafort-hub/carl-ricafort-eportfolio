@@ -7,7 +7,7 @@
           "path": "#home"
         },
         {
-          "label": "Achievements",
+          "label": "Certifications",
           "path": "#experience"
         },
         {
@@ -103,30 +103,6 @@
   "workExperience": [
     {
       "id": "1",
-      "company": "Foundation University",
-      "companyWebsite": "",
-      "role": "Dean's Lister",
-      "startDate": "A.Y. 2023–2024",
-      "endDate": "A.Y. 2024–2025",
-      "technologies": [],
-      "keyResponsibilities": [
-        "Recognized as Dean's Lister in the 1st and 2nd year."
-      ]
-    },
-    {
-      "id": "2",
-      "company": "Foundation University",
-      "companyWebsite": "",
-      "role": "College Student Council Auditor",
-      "startDate": "A.Y. 2024–2025",
-      "endDate": "",
-      "technologies": [],
-      "keyResponsibilities": [
-        "Served as Auditor of the College Student Council in the 2nd year."
-      ]
-    },
-    {
-      "id": "3",
       "company": "HackerRank",
       "companyWebsite": "",
       "role": "SQL (Basic) Certificate",
@@ -138,7 +114,7 @@
       ]
     },
     {
-      "id": "4",
+      "id": "2",
       "company": "IBM SkillsBuild",
       "companyWebsite": "",
       "role": "What is open source?",
@@ -150,7 +126,7 @@
       ]
     },
     {
-      "id": "5",
+      "id": "3",
       "company": "HackerRank",
       "companyWebsite": "",
       "role": "Java (Basic) Certificate",
@@ -167,7 +143,11 @@
       "id": "1",
       "institution": "Foundation University, Dumaguete",
       "degree": "Bachelor of Science in Information Technology",
-      "description": "Fourth-year student. Dean's Lister (1st and 2nd year). College Student Council Auditor (2nd year).",
+      "description": "Fourth-year student.",
+      "highlights": [
+        "Dean's Lister — A.Y. 2023–2024 to A.Y. 2024–2025: Recognized as Dean's Lister in the 1st and 2nd year.",
+        "College Student Council Auditor — A.Y. 2024–2025: Served as Auditor of the College Student Council in the 2nd year."
+      ],
       "startDate": "2023",
       "endDate": "Present"
     }

@@ -73,6 +73,7 @@ export interface Education {
   institution: string;
   degree: string;
   description: string;
+  highlights?: string[];
   startDate: string;
   endDate: string;
 }
