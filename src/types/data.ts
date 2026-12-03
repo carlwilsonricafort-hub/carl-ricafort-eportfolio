@@ -41,6 +41,11 @@ export interface ContactInfo {
   website: string;
 }
 
+export interface FooterContent {
+  heading?: string;
+  text?: string;
+}
+
 export interface Skills {
   frontend: string[];
   backend: string[];
@@ -103,5 +108,6 @@ export interface Data {
   certifications: Certification[];
   hobbies: string[];
   testimonials: Testimonial[];
+  footer?: FooterContent;
   visual: Visual;
 }

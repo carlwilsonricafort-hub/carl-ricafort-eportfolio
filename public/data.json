@@ -47,6 +47,10 @@
     "github": "https://github.com/carlwilsonricafort-hub",
     "website": ""
   },
+  "footer": {
+    "heading": "Get in Touch",
+    "text": "Always happy to learn, build, and work with people on projects worth shipping. If you have an idea, a system to test, or a team that could use another pair of hands, I'd like to hear from you."
+  },
   "skills": {
     "frontend": ["HTML/CSS", "JavaScript", "jQuery", "AJAX"],
     "backend": ["PHP", "CodeIgniter 4", "Python", "C#", "Java", "REST APIs"],

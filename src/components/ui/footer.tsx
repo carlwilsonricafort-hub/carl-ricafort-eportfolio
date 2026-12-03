@@ -1,9 +1,48 @@
 import React from "react";
 import Link from "next/link";
+import { getJSONData } from "@/lib/serverUtils";
 
-export default function Footer() {
+export default async function Footer() {
+  const data = await getJSONData();
+  const footer = data.footer;
+  const links = [
+    { label: "Resume", href: "/resume.pdf" },
+    { label: "GitHub", href: data.contactInfo.github },
+    { label: "LinkedIn", href: data.contactInfo.linkedin },
+    {
+      label: "Email",
+      href: data.contactInfo.email ? `mailto:${data.contactInfo.email}` : "",
+    },
+  ].filter((link) => link.href);
+
   return (
     <footer className="py-4 container border-t mt-20">
+      {footer?.heading && footer.text && (
+        <div className="mx-auto max-w-2xl space-y-5 py-12 text-center md:py-16">
+          <div className="space-y-3">
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+              {footer.heading}
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+              {footer.text}
+            </p>
+          </div>
+          {links.length > 0 && (
+            <nav aria-label="Contact links" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+              {links.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  prefetch={false}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
+      )}
       <p className="text-sm text-gray-400 text-center">
         © Carl Wilson U. Ricafort. All rights reserved.
       </p>
