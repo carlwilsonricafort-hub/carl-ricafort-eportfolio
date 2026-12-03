@@ -243,7 +243,9 @@ export default async function Home() {
               <div className="text-gray-500 dark:text-gray-400">
                 {ed.startDate} - {ed.endDate}
               </div>
-              <p className="mt-2 text-sm text-gray-500">{ed.description}</p>
+              {ed.description && (
+                <p className="mt-2 text-sm text-gray-500">{ed.description}</p>
+              )}
               {ed.highlights && ed.highlights.length > 0 && (
                 <ul className="text-gray-500 text-sm list-disc pl-4">
                   {ed.highlights.map((highlight) => (
