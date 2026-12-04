@@ -7,16 +7,16 @@
           "path": "#about"
         },
         {
-          "label": "Certifications",
-          "path": "#experience"
-        },
-        {
           "label": "Skills",
           "path": "#skills"
         },
         {
           "label": "Projects",
           "path": "#projects"
+        },
+        {
+          "label": "Certifications",
+          "path": "#experience"
         },
         {
           "label": "Education",
