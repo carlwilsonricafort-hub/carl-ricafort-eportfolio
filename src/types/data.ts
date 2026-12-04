@@ -104,6 +104,21 @@ export interface Certification {
   date: string;
 }
 
+export interface ServiceOffering {
+  id: string;
+  title: string;
+  details?: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  included: string[];
+  offerings: ServiceOffering[];
+}
+
 export interface Data {
   personalInfo: PersonalInfo;
   about?: AboutContent;
@@ -115,6 +130,7 @@ export interface Data {
   certifications: Certification[];
   hobbies: string[];
   testimonials: Testimonial[];
+  services?: ServiceItem[];
   footer?: FooterContent;
   visual: Visual;
 }

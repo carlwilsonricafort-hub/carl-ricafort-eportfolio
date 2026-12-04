@@ -19,6 +19,7 @@ import {
   GlobeIcon,
 } from "@radix-ui/react-icons";
 import { Avatar } from "@/components/ui/avatar";
+import ServicesSection from "@/components/ui/services";
 import Image from "next/image";
 
 export default async function Home() {
@@ -216,6 +217,14 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {/* Services Section */}
+      {data.services && data.services.length > 0 && (
+        <ServicesSection
+          services={data.services}
+          email={data.contactInfo.email}
+        />
+      )}
 
       {/* Experience Section */}
       <section

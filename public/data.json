@@ -15,6 +15,10 @@
           "path": "#projects"
         },
         {
+          "label": "Services",
+          "path": "#services"
+        },
+        {
           "label": "Certifications",
           "path": "#experience"
         },
@@ -175,5 +179,92 @@
       "endDate": "2023"
     }
   ],
-  "testimonials": []
+  "testimonials": [],
+  "services": [
+    {
+      "id": "web-apps-portals",
+      "number": "01 / 03",
+      "title": "Beginner Web Apps & Portals",
+      "subtitle": "Simple websites, CRUD forms, and basic web tools",
+      "included": [
+        "Clean responsive layout",
+        "Basic form validation",
+        "Clear folder/code structure",
+        "Easy-to-follow walkthrough"
+      ],
+      "offerings": [
+        {
+          "id": "static-showcase-pages",
+          "title": "Simple Static / Showcase Pages",
+          "details": "HTML, CSS, JS"
+        },
+        {
+          "id": "basic-crud-portal-apps",
+          "title": "Basic CRUD & Portal Apps",
+          "details": "PHP, MySQL, CodeIgniter 4"
+        },
+        {
+          "id": "auth-sandbox-flow-demos",
+          "title": "Auth & Sandbox Flow Demos",
+          "details": "Login/session or sandbox payment flows"
+        }
+      ]
+    },
+    {
+      "id": "scripts-data-helpers",
+      "number": "02 / 03",
+      "title": "Basic Scripts & Data Helpers",
+      "subtitle": "Small scripts and simple charts for everyday tasks",
+      "included": [
+        "Beginner-friendly code",
+        "Basic error handling",
+        "Clear input/output notes",
+        "Tested with sample data"
+      ],
+      "offerings": [
+        {
+          "id": "data-cleanup-basic-charts",
+          "title": "Data Cleanup & Basic Charts",
+          "details": "Python, Pandas, Matplotlib"
+        },
+        {
+          "id": "ajax-form-helpers",
+          "title": "AJAX / Form Helpers",
+          "details": "jQuery, JSON/REST basics"
+        },
+        {
+          "id": "simple-record-report-exporters",
+          "title": "Simple Record & Report Exporters"
+        }
+      ]
+    },
+    {
+      "id": "prototypes-ui-builds",
+      "number": "03 / 03",
+      "title": "Beginner Prototypes & UI Builds",
+      "subtitle": "Small interactive prototypes and learning projects",
+      "included": [
+        "Working prototype",
+        "Basic controls/navigation",
+        "Honest beginner scope",
+        "Source files included"
+      ],
+      "offerings": [
+        {
+          "id": "2d-game-prototypes",
+          "title": "2D Game Prototypes",
+          "details": "Unity, C# basics"
+        },
+        {
+          "id": "ui-component-layouts",
+          "title": "UI & Component Layouts",
+          "details": "Tailwind / clean CSS"
+        },
+        {
+          "id": "small-student-capstone-helpers",
+          "title": "Small Student / Capstone Helpers"
+        }
+      ]
+    }
+  ]
 }
