@@ -3,8 +3,8 @@
     "navbar": {
       "links": [
         {
-          "label": "Home",
-          "path": "#home"
+          "label": "About",
+          "path": "#about"
         },
         {
           "label": "Certifications",
@@ -39,6 +39,14 @@
     "title": "Web Developer • Systems & Game Builder",
     "location": "Dumaguete City, Philippines",
     "bio": "I am a fourth-year BS IT student at Foundation University and will graduate in May 2027. My roles are Web Developer and QA Tester. I am seeking an OJT position as a Web Developer or QA Intern in Dumaguete City from January to May 2027."
+  },
+  "about": {
+    "label": "BSIT Student • Foundation University",
+    "heading": "About",
+    "paragraphs": [
+      "Carl Ricafort is a fourth-year BS Information Technology student at Foundation University in Dumaguete City. He is passionate about all things IT and is eager to apply and expand his skills in a professional environment. He enjoys software development and has academic experience building small scale web applications and games using PHP, JavaScript, SQL, and C#, with projects like SYNAPSE, Student Payment Portal, Nexus Auth, and a Unity 2D Top-Down Shooter.",
+      "He is also keen to learn more about IT support, systems administration, and technical troubleshooting. He is currently seeking an onsite internship in Dumaguete City where he can contribute to diverse IT tasks, learn from experienced professionals, and gain real-world experience in the IT industry."
+    ]
   },
   "contactInfo": {
     "email": "carlwilson.ricafort@foundationu.com",

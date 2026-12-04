@@ -31,6 +31,12 @@ export interface PersonalInfo {
   bio: string;
 }
 
+export interface AboutContent {
+  label: string;
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface ContactInfo {
   email: string;
   phone: string;
@@ -100,6 +106,7 @@ export interface Certification {
 
 export interface Data {
   personalInfo: PersonalInfo;
+  about?: AboutContent;
   contactInfo: ContactInfo;
   skills: Skills;
   projects: Project[];

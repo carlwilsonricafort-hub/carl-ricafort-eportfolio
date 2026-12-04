@@ -99,6 +99,36 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* About Section */}
+      {data.about && (
+        <section
+          id="about"
+          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
+        >
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 md:p-10 dark:border-zinc-800 dark:bg-zinc-900/60">
+            <div className="space-y-3">
+              {data.about.label && (
+                <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                  {data.about.label}
+                </p>
+              )}
+              {data.about.heading && (
+                <h2 className="font-bold text-3xl md:text-5xl tracking-tight text-foreground">
+                  {data.about.heading}
+                </h2>
+              )}
+            </div>
+            {data.about.paragraphs?.length > 0 && (
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-300 md:text-lg">
+                {data.about.paragraphs.map((paragraph, index) => (
+                  <p key={`${index}-${paragraph}`}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Experience Section */}
       <section
         id="experience"
