@@ -8,6 +8,81 @@
   }
 }
 
+.ambient-background {
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(24, 24, 27, 0.09) 1px, transparent 0);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+}
+
+.ambient-background::before {
+  position: absolute;
+  inset: -15%;
+  content: "";
+  background:
+    radial-gradient(circle at 20% 25%, rgba(24, 24, 27, 0.08), transparent 32%),
+    radial-gradient(circle at 78% 70%, rgba(24, 24, 27, 0.06), transparent 30%);
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-background::after {
+  position: absolute;
+  inset: -8%;
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='160' viewBox='0 0 180 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(24,24,27,0.14)' stroke-width='1'%3E%3Cpath d='M24 21v8M20 25h8'/%3E%3Cpath d='M104 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='158' cy='48' r='1' fill='rgba(24,24,27,0.14)' stroke='none'/%3E%3Cpath d='M58 111v8M54 115h8'/%3E%3Cpath d='M142 119l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z'/%3E%3Ccircle cx='19' cy='146' r='1' fill='rgba(24,24,27,0.14)' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 160px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 76%);
+  animation: ambient-shapes-float 24s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.dark .ambient-background {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.dark .ambient-background::before {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.09), transparent 32%),
+    radial-gradient(circle at 78% 70%, rgba(148, 163, 184, 0.07), transparent 30%);
+}
+
+.dark .ambient-background::after {
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='160' viewBox='0 0 180 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.14)' stroke-width='1'%3E%3Cpath d='M24 21v8M20 25h8'/%3E%3Cpath d='M104 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='158' cy='48' r='1' fill='rgba(255,255,255,0.14)' stroke='none'/%3E%3Cpath d='M58 111v8M54 115h8'/%3E%3Cpath d='M142 119l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z'/%3E%3Ccircle cx='19' cy='146' r='1' fill='rgba(255,255,255,0.14)' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
+}
+
+@keyframes ambient-shapes-float {
+  from {
+    opacity: 0.55;
+    transform: translate3d(-1.5%, 1%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(2%, -1.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background::before,
+  .ambient-background::after {
+    animation: none;
+  }
+}
+
 @layer utilities {
   @keyframes hero-fade-up {
     from {

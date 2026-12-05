@@ -25,7 +25,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${inter.className} relative isolate`}>
+        <div
+          aria-hidden="true"
+          className="ambient-background pointer-events-none fixed inset-0 -z-10"
+        />
         <Navbar />
         <div className="h-20"></div>
         {children}
