@@ -40,7 +40,7 @@ export default async function Home() {
         className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12">
-          <div className="w-1/2 mx-auto lg:w-1/3">
+          <div className="hero-avatar-enter w-1/2 mx-auto lg:w-1/3">
             <Image
               src="/assets/profile.png"
               width={280}
@@ -55,12 +55,12 @@ export default async function Home() {
             )}
           </div>
           <div className="w-full lg:w-2/3 space-y-4">
-            <div className="space-y-2">
+            <div className="hero-enter hero-delay-100 space-y-2">
               <h1 className="text-4xl font-bold tracking-tighter md:whitespace-nowrap md:text-5xl">
                 Carl Wilson U. Ricafort
               </h1>
             </div>
-            <div className="max-w-[600px] space-y-4 lg:text-lg text-gray-500 dark:text-gray-400">
+            <div className="hero-enter hero-delay-200 max-w-[600px] space-y-4 lg:text-lg text-gray-500 dark:text-gray-400">
               <p>
                 Code gets a feature running, but structured testing is what
                 makes people trust it.
@@ -70,27 +70,27 @@ export default async function Home() {
                 discipline. I bring both to the table.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="hero-enter hero-delay-300 flex flex-wrap items-center gap-6">
               <Link href="/resume.pdf" prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-foreground">
+                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <FileTextIcon className="h-5 w-5" />
                   Resume
                 </span>
               </Link>
               <Link href={data.contactInfo.github} prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-foreground">
+                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <GitHubLogoIcon className="h-5 w-5" />
                   GitHub
                 </span>
               </Link>
               <Link href={data.contactInfo.linkedin} prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-foreground">
+                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <LinkedInLogoIcon className="h-5 w-5" />
                   LinkedIn
                 </span>
               </Link>
               <Link href={`mailto:${data.contactInfo.email}`}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-foreground">
+                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <EnvelopeClosedIcon className="h-5 w-5" />
                   Email
                 </span>
@@ -141,7 +141,7 @@ export default async function Home() {
             {skillGroups.map((group) => (
               <div
                 key={group.name}
-                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60"
+                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
               >
                 <h3 className="text-xl font-medium">{group.name}</h3>
                 <div className="flex flex-wrap gap-2">
@@ -165,7 +165,7 @@ export default async function Home() {
         <h2 className="font-bold text-3xl md:text-5xl mb-12">Projects</h2>
         <div className="grid grid-cols-1 gap-4 lg:gap-6">
           {data.projects.map((project) => (
-            <Card key={project.title} className="flex flex-col lg:flex-row">
+            <Card key={project.title} className="flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 lg:flex-row motion-reduce:transform-none">
               {project.cover && (
                 <div className="w-full lg:w-1/3 p-2 flex items-center">
                   <Image
@@ -196,7 +196,7 @@ export default async function Home() {
                   <div className="flex space-x-3">
                     {project.live_url && (
                       <Link href={project.live_url} prefetch={false}>
-                        <Button size="sm">
+                        <Button size="sm" className="transition-colors duration-200">
                           <GlobeIcon className="h-3 w-3 mr-2" />
                           Live Demo
                         </Button>
@@ -204,7 +204,7 @@ export default async function Home() {
                     )}
                     {project.code_repo_url && (
                       <Link href={project.code_repo_url} prefetch={false}>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600">
                           <GitHubLogoIcon className="h-3 w-3 mr-2" />
                           Open Repository
                         </Button>
@@ -236,7 +236,7 @@ export default async function Home() {
         </h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
           {data.workExperience.map((exp) => (
-            <div key={exp.id} className="grid gap-1 relative">
+            <div key={exp.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
               <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50" />
 
               <h4 className="text-xl font-medium">
@@ -274,7 +274,7 @@ export default async function Home() {
         <h2 className="font-bold text-3xl md:text-5xl mb-12">Education</h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
           {data.education.map((ed) => (
-            <div key={ed.id} className="grid gap-1 relative">
+            <div key={ed.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
               <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50" />
 
               <h4 className="text-xl font-medium">{ed.degree}</h4>

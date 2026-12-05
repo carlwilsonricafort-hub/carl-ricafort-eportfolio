@@ -131,7 +131,7 @@ export default function ServicesSection({
           return (
             <div
               key={service.id}
-              className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/60"
+              className="rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1.5">
@@ -187,10 +187,10 @@ export default function ServicesSection({
                           onClick={() =>
                             toggleOffering(service.id, offering.id)
                           }
-                          className={`flex flex-col justify-between rounded-lg border p-4 text-left transition-colors ${
+                          className={`flex flex-col justify-between rounded-lg border p-4 text-left transition-colors duration-200 ${
                             isSelected
                               ? "border-zinc-900 bg-zinc-100/80 dark:border-zinc-100 dark:bg-zinc-800/80"
-                              : "border-zinc-200 bg-zinc-50/60 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-600"
+                              : "border-zinc-200 bg-zinc-50/60 hover:border-zinc-400 hover:bg-zinc-100/80 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-600 dark:hover:bg-zinc-800/70"
                           }`}
                         >
                           <div className="space-y-1">

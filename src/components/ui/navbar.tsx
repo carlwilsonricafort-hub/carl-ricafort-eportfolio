@@ -27,7 +27,7 @@ export default async function Navbar() {
             <Link
               href={item.path}
               key={item.path}
-              className="text-sm transition-colors text-gray-350 hover:text-primary dark:hover:text-gray-50"
+              className="text-sm text-gray-500 transition-colors duration-200 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-zinc-50"
             >
               {item.label}
             </Link>
@@ -47,7 +47,7 @@ export default async function Navbar() {
                 <SheetClose asChild key={item.path}>
                   <Link
                     href={item.path}
-                    className="text-sm transition-colors text-gray-350 hover:text-primary dark:hover:text-gray-50"
+                    className="text-sm text-gray-500 transition-colors duration-200 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-zinc-50"
                   >
                     {item.label}
                   </Link>
