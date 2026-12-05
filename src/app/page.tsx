@@ -71,12 +71,12 @@ export default async function Home() {
               </p>
             </div>
             <div className="hero-enter hero-delay-300 flex flex-wrap items-center gap-6">
-              <Link href="/resume.pdf" prefetch={false}>
+              <a href="/resume.pdf" download="Ricafort_Carl_CV.pdf">
                 <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <FileTextIcon className="h-5 w-5" />
                   Resume
                 </span>
-              </Link>
+              </a>
               <Link href={data.contactInfo.github} prefetch={false}>
                 <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <GitHubLogoIcon className="h-5 w-5" />
@@ -126,33 +126,6 @@ export default async function Home() {
                 ))}
               </div>
             )}
-          </div>
-        </section>
-      )}
-
-      {/* Skills Section */}
-      {skillGroups.length > 0 && (
-        <section
-          id="skills"
-          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
-        >
-          <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {skillGroups.map((group) => (
-              <div
-                key={group.name}
-                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
-              >
-                <h3 className="text-xl font-medium">{group.name}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <Badge key={skill} variant="secondary">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
           </div>
         </section>
       )}
@@ -224,6 +197,33 @@ export default async function Home() {
           services={data.services}
           email={data.contactInfo.email}
         />
+      )}
+
+      {/* Skills Section */}
+      {skillGroups.length > 0 && (
+        <section
+          id="skills"
+          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
+        >
+          <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillGroups.map((group) => (
+              <div
+                key={group.name}
+                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
+              >
+                <h3 className="text-xl font-medium">{group.name}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <Badge key={skill} variant="secondary">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* Experience Section */}
