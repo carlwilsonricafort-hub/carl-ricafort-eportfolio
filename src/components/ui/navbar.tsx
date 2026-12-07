@@ -21,8 +21,7 @@ export default async function Navbar() {
             className="dark:invert"
           />
         </Link>
-        <nav className="hidden space-x-4 lg:flex">
-          <ThemeToggler />
+        <nav className="hidden items-center space-x-4 lg:flex">
           {data.visual.navbar.links.map((item) => (
             <Link
               href={item.path}
@@ -32,6 +31,7 @@ export default async function Navbar() {
               {item.label}
             </Link>
           ))}
+          <ThemeToggler />
         </nav>
         <Sheet>
           <SheetTrigger asChild>
@@ -42,7 +42,6 @@ export default async function Navbar() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="grid gap-6 p-6">
-              <ThemeToggler />
               {data.visual.navbar.links.map((item) => (
                 <SheetClose asChild key={item.path}>
                   <Link
@@ -53,6 +52,9 @@ export default async function Navbar() {
                   </Link>
                 </SheetClose>
               ))}
+              <div className="w-fit">
+                <ThemeToggler />
+              </div>
             </div>
           </SheetContent>
         </Sheet>
