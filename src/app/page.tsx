@@ -71,12 +71,12 @@ export default async function Home() {
               </p>
             </div>
             <div className="hero-enter hero-delay-300 flex flex-wrap items-center gap-6">
-              <a href="/resume.pdf" download="Ricafort_Carl_CV.pdf">
+              <Link href="/resume.pdf" prefetch={false}>
                 <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <FileTextIcon className="h-5 w-5" />
                   Resume
                 </span>
-              </a>
+              </Link>
               <Link href={data.contactInfo.github} prefetch={false}>
                 <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
                   <GitHubLogoIcon className="h-5 w-5" />
