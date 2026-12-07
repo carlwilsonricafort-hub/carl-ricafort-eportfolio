@@ -25,6 +25,31 @@ import Image from "next/image";
 export default async function Home() {
   const data = await getJSONData();
   const posts = await getBlogPosts();
+  const heroLinks = [
+    {
+      href: "/resume.pdf",
+      label: "Resume",
+      icon: FileTextIcon,
+      prefetch: false,
+    },
+    {
+      href: data.contactInfo.github,
+      label: "GitHub",
+      icon: GitHubLogoIcon,
+      prefetch: false,
+    },
+    {
+      href: data.contactInfo.linkedin,
+      label: "LinkedIn",
+      icon: LinkedInLogoIcon,
+      prefetch: false,
+    },
+    {
+      href: `mailto:${data.contactInfo.email}`,
+      label: "Email",
+      icon: EnvelopeClosedIcon,
+    },
+  ];
   const skillGroups = [
     { name: "Frontend", items: data.skills.frontend },
     { name: "Backend", items: data.skills.backend },
@@ -41,13 +66,15 @@ export default async function Home() {
       >
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12">
           <div className="hero-avatar-enter w-1/2 mx-auto lg:w-1/3">
-            <Image
-              src="/assets/profile.png"
-              width={280}
-              height={280}
-              alt="Carl Wilson U. Ricafort"
-              className="mx-auto aspect-square overflow-hidden object-cover object-center rounded-full [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
-            />
+            <div className="hero-portrait mx-auto w-fit max-w-full rounded-full transition-transform duration-300 ease-out motion-reduce:transition-none motion-reduce:transform-none [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]">
+              <Image
+                src="/assets/profile.png"
+                width={280}
+                height={280}
+                alt="Carl Wilson U. Ricafort"
+                className="mx-auto aspect-square overflow-hidden object-cover object-center rounded-full"
+              />
+            </div>
             {data.personalInfo.title && (
               <p className="mt-3 text-center text-base md:text-lg font-medium text-muted-foreground">
                 {data.personalInfo.title}
@@ -71,30 +98,20 @@ export default async function Home() {
               </p>
             </div>
             <div className="hero-enter hero-delay-300 flex flex-wrap items-center gap-6">
-              <Link href="/resume.pdf" prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
-                  <FileTextIcon className="h-5 w-5" />
-                  Resume
-                </span>
-              </Link>
-              <Link href={data.contactInfo.github} prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
-                  <GitHubLogoIcon className="h-5 w-5" />
-                  GitHub
-                </span>
-              </Link>
-              <Link href={data.contactInfo.linkedin} prefetch={false}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
-                  <LinkedInLogoIcon className="h-5 w-5" />
-                  LinkedIn
-                </span>
-              </Link>
-              <Link href={`mailto:${data.contactInfo.email}`}>
-                <span className="inline-flex items-center gap-2 text-base font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground hover:underline hover:underline-offset-4 motion-reduce:transform-none">
-                  <EnvelopeClosedIcon className="h-5 w-5" />
-                  Email
-                </span>
-              </Link>
+              {heroLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    prefetch={item.prefetch}
+                    className="group inline-flex items-center gap-2 rounded-sm text-base font-medium text-muted-foreground transition-colors duration-200 hover-brighten focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-zinc-500"
+                  >
+                    <Icon className="link-icon-lift h-5 w-5" />
+                    <span className="link-underline">{item.label}</span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
