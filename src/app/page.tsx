@@ -17,6 +17,7 @@ import {
   GitHubLogoIcon,
   LinkedInLogoIcon,
   GlobeIcon,
+  VideoIcon,
 } from "@radix-ui/react-icons";
 import { Avatar } from "@/components/ui/avatar";
 import ServicesSection from "@/components/ui/services";
@@ -210,6 +211,19 @@ export default async function Home() {
                         <Button size="sm" variant="outline" className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600">
                           <GitHubLogoIcon className="h-3 w-3 mr-2" />
                           Open Repository
+                        </Button>
+                      </Link>
+                    )}
+                    {project.video_link && (
+                      <Link
+                        href={project.video_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        prefetch={false}
+                      >
+                        <Button size="sm" variant="outline" className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+                          <VideoIcon className="h-3 w-3 mr-2" />
+                          Watch Video
                         </Button>
                       </Link>
                     )}

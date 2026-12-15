@@ -68,6 +68,7 @@ export interface Project {
   cover: string;
   video?: string;
   video_poster?: string;
+  video_link?: string;
 }
 
 export interface WorkExperience {
