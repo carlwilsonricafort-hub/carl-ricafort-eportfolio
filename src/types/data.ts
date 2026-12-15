@@ -66,6 +66,8 @@ export interface Project {
   live_url: string;
   code_repo_url: string;
   cover: string;
+  video?: string;
+  video_poster?: string;
 }
 
 export interface WorkExperience {

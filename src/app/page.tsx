@@ -156,7 +156,20 @@ export default async function Home() {
         <div className="grid grid-cols-1 gap-4 lg:gap-6">
           {data.projects.map((project) => (
             <Card key={project.title} className="flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 lg:flex-row motion-reduce:transform-none">
-              {project.cover && (
+              {project.video ? (
+                <div className="w-full lg:w-1/3 p-2 flex items-center">
+                  <video
+                    src={project.video}
+                    poster={project.video_poster ?? project.cover}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full rounded-md bg-black object-cover"
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              ) : project.cover && (
                 <div className="w-full lg:w-1/3 p-2 flex items-center">
                   <Image
                     src={project.cover}
