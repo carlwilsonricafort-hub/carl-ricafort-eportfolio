@@ -17,11 +17,35 @@ import {
   GitHubLogoIcon,
   LinkedInLogoIcon,
   GlobeIcon,
-  VideoIcon,
 } from "@radix-ui/react-icons";
 import { Avatar } from "@/components/ui/avatar";
 import ServicesSection from "@/components/ui/services";
 import Image from "next/image";
+import { GoogleDriveIcon } from "@/components/ui/google-drive-icon";
+import { isDriveLink } from "@/lib/utils";
+
+function DriveWatchButton({ href }: { href: string }) {
+  return (
+    <Button
+      asChild
+      size="sm"
+      className="bg-[#1a73e8] text-white transition-colors duration-200 hover:bg-[#1765cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <Link
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        prefetch={false}
+        aria-label="Watch video on Google Drive"
+      >
+        <span className="mr-2 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-white">
+          <GoogleDriveIcon className="h-3 w-3" />
+        </span>
+        Watch Video
+      </Link>
+    </Button>
+  );
+}
 
 export default async function Home() {
   const data = await getJSONData();
@@ -197,8 +221,11 @@ export default async function Home() {
                   <CardDescription>{project.description}</CardDescription>
                 </CardContent>
                 <CardFooter>
-                  <div className="flex space-x-3">
-                    {project.live_url && (
+                  <div className="flex flex-wrap gap-3">
+                    {project.live_url && isDriveLink(project.live_url) && (
+                      <DriveWatchButton href={project.live_url} />
+                    )}
+                    {project.live_url && !isDriveLink(project.live_url) && (
                       <Link href={project.live_url} prefetch={false}>
                         <Button size="sm" className="transition-colors duration-200">
                           <GlobeIcon className="h-3 w-3 mr-2" />
@@ -215,17 +242,7 @@ export default async function Home() {
                       </Link>
                     )}
                     {project.video_link && (
-                      <Link
-                        href={project.video_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        prefetch={false}
-                      >
-                        <Button size="sm" variant="outline" className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600">
-                          <VideoIcon className="h-3 w-3 mr-2" />
-                          Watch Video
-                        </Button>
-                      </Link>
+                      <DriveWatchButton href={project.video_link} />
                     )}
                   </div>
                 </CardFooter>
