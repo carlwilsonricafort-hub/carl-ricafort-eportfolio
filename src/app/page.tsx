@@ -23,6 +23,7 @@ import ServicesSection from "@/components/ui/services";
 import Image from "next/image";
 import { GoogleDriveIcon } from "@/components/ui/google-drive-icon";
 import { RoleTypewriter } from "@/components/ui/roleTypewriter";
+import { ScrollReveal } from "@/components/ui/scrollReveal";
 import { isDriveLink } from "@/lib/utils";
 
 function DriveWatchButton({ href }: { href: string }) {
@@ -145,27 +146,29 @@ export default async function Home() {
           id="about"
           className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
         >
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 md:p-10 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <div className="space-y-3">
-              {data.about.label && (
-                <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                  {data.about.label}
-                </p>
-              )}
-              {data.about.heading && (
-                <h2 className="font-bold text-3xl md:text-5xl tracking-tight text-foreground">
-                  {data.about.heading}
-                </h2>
+          <ScrollReveal>
+            <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 md:p-10 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="space-y-3">
+                {data.about.label && (
+                  <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                    {data.about.label}
+                  </p>
+                )}
+                {data.about.heading && (
+                  <h2 className="font-bold text-3xl md:text-5xl tracking-tight text-foreground">
+                    {data.about.heading}
+                  </h2>
+                )}
+              </div>
+              {data.about.paragraphs?.length > 0 && (
+                <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-300 md:text-lg">
+                  {data.about.paragraphs.map((paragraph, index) => (
+                    <p key={`${index}-${paragraph}`}>{paragraph}</p>
+                  ))}
+                </div>
               )}
             </div>
-            {data.about.paragraphs?.length > 0 && (
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-600 dark:text-gray-300 md:text-lg">
-                {data.about.paragraphs.map((paragraph, index) => (
-                  <p key={`${index}-${paragraph}`}>{paragraph}</p>
-                ))}
-              </div>
-            )}
-          </div>
+          </ScrollReveal>
         </section>
       )}
 
@@ -174,7 +177,8 @@ export default async function Home() {
         id="projects"
         className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
-        <h2 className="font-bold text-3xl md:text-5xl mb-12">Projects</h2>
+        <ScrollReveal>
+          <h2 className="font-bold text-3xl md:text-5xl mb-12">Projects</h2>
         <div className="grid grid-cols-1 gap-4 lg:gap-6">
           {data.projects.map((project) => (
             <Card key={project.title} className="flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 lg:flex-row motion-reduce:transform-none">
@@ -247,6 +251,7 @@ export default async function Home() {
             </Card>
           ))}
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Services Section */}
@@ -263,24 +268,26 @@ export default async function Home() {
           id="skills"
           className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
         >
-          <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {skillGroups.map((group) => (
-              <div
-                key={group.name}
-                className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
-              >
-                <h3 className="text-xl font-medium">{group.name}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <Badge key={skill} variant="secondary">
-                      {skill}
-                    </Badge>
-                  ))}
+          <ScrollReveal>
+            <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {skillGroups.map((group) => (
+                <div
+                  key={group.name}
+                  className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
+                >
+                  <h3 className="text-xl font-medium">{group.name}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <Badge key={skill} variant="secondary">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </section>
       )}
 
@@ -289,9 +296,10 @@ export default async function Home() {
         id="experience"
         className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
-        <h2 className="font-bold text-3xl md:text-5xl mb-12">
-          Certifications
-        </h2>
+        <ScrollReveal>
+          <h2 className="font-bold text-3xl md:text-5xl mb-12">
+            Certifications
+          </h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
           {data.workExperience.map((exp) => (
             <div key={exp.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
@@ -322,6 +330,7 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Education Section */}
@@ -329,7 +338,8 @@ export default async function Home() {
         id="education"
         className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
       >
-        <h2 className="font-bold text-3xl md:text-5xl mb-12">Education</h2>
+        <ScrollReveal>
+          <h2 className="font-bold text-3xl md:text-5xl mb-12">Education</h2>
         <div className="relative pl-6 after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-gray-500/20 dark:after:bg-gray-400/20 grid gap-10">
           {data.education.map((ed) => (
             <div key={ed.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
@@ -353,41 +363,44 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        </ScrollReveal>
       </section>
 
       {/* Testimonials Section */}
       {data.testimonials.length > 0 && (
         <section
           id="testimonials"
-          className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
         >
-          <h2 className="font-bold text-3xl md:text-5xl mb-12">Testimonials</h2>
+          <ScrollReveal>
+            <h2 className="font-bold text-3xl md:text-5xl mb-12">Testimonials</h2>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {data.testimonials.map((t) => (
-              <Card className="p-6 text-left" key={t.id}>
-                <blockquote className="font-medium lg:text-og">
-                  &ldquo;{t.feedback}.&rdquo;
-                </blockquote>
-                <div className="mt-4 flex items-center gap-3">
-                  <Avatar>
-                    <Image
-                      height={50}
-                      width={50}
-                      alt="testimonial avatar"
-                      src={t.avatar}
-                    />
-                  </Avatar>
-                  <div>
-                    <div className="font-semibold">{t.name}</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
-                      {t.title} @ {t.company}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {data.testimonials.map((t) => (
+                <Card className="p-6 text-left" key={t.id}>
+                  <blockquote className="font-medium lg:text-og">
+                    &ldquo;{t.feedback}.&rdquo;
+                  </blockquote>
+                  <div className="mt-4 flex items-center gap-3">
+                    <Avatar>
+                      <Image
+                        height={50}
+                        width={50}
+                        alt="testimonial avatar"
+                        src={t.avatar}
+                      />
+                    </Avatar>
+                    <div>
+                      <div className="font-semibold">{t.name}</div>
+                      <div className="text-sm text-gray-500 dark:text-gray-400">
+                        {t.title} @ {t.company}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+                </Card>
+              ))}
+            </div>
+          </ScrollReveal>
         </section>
       )}
 
@@ -395,23 +408,25 @@ export default async function Home() {
       {posts.length > 0 && (
         <section
           id="blogs"
-          className="container max-w-5xl mx-auto py-12 md:py-16 lg:py-20"
+          className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
         >
-          <h2 className="font-bold text-3xl md:text-5xl mb-12">Blogs</h2>
+          <ScrollReveal>
+            <h2 className="font-bold text-3xl md:text-5xl mb-12">Blogs</h2>
 
-          <div className="flex flex-col space-y-8">
-            {posts.map((post) => (
-              <Link key={post.slug} href={`/blogs/${post.slug}`}>
-                <h3 className="text-xl md:text-3xl font-semibold">
-                  {post.title}
-                </h3>
-                <p className="md:text-lg font-light">{post.description}</p>
-                <p className="text-sm font-medium text-gray-500 mt-2">
-                  Published at: {post.publishDate}
-                </p>
-              </Link>
-            ))}
-          </div>
+            <div className="flex flex-col space-y-8">
+              {posts.map((post) => (
+                <Link key={post.slug} href={`/blogs/${post.slug}`}>
+                  <h3 className="text-xl md:text-3xl font-semibold">
+                    {post.title}
+                  </h3>
+                  <p className="md:text-lg font-light">{post.description}</p>
+                  <p className="text-sm font-medium text-gray-500 mt-2">
+                    Published at: {post.publishDate}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </ScrollReveal>
         </section>
       )}
     </main>

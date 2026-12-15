@@ -218,6 +218,7 @@ body.theme-switching * {
     }
   }
 
+  .link-underline-active::after,
   .link-underline:focus-visible::after,
   .group:focus-visible .link-underline::after {
     transform: scaleX(1);

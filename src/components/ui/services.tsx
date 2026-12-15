@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckIcon, EnvelopeClosedIcon } from "@radix-ui/react-icons";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ui/scrollReveal";
 import { ServiceItem } from "@/types/data";
 
 interface ServicesSectionProps {
@@ -115,7 +116,8 @@ export default function ServicesSection({
       id="services"
       className="container max-w-5xl mx-auto scroll-mt-20 py-12 md:py-16 lg:py-20"
     >
-      <div className="mb-12 space-y-3">
+      <ScrollReveal>
+        <div className="mb-12 space-y-3">
         <h2 className="font-bold text-3xl md:text-5xl">Services</h2>
         <p className="max-w-2xl text-base text-gray-500 dark:text-gray-400">
           Practical, beginner-scoped builds and helpers for small projects,
@@ -216,6 +218,7 @@ export default function ServicesSection({
           );
         })}
       </div>
+      </ScrollReveal>
 
       {hasSelection && (
         <div
