@@ -157,9 +157,23 @@ body.theme-switching * {
   .hero-delay-200 { animation-delay: 200ms; }
   .hero-delay-300 { animation-delay: 300ms; }
 
+  @keyframes typewriter-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .typewriter-cursor {
+    animation: typewriter-blink 0.9s ease-in-out infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-enter,
-    .hero-avatar-enter {
+    .hero-avatar-enter,
+    .typewriter-cursor {
       animation: none;
     }
   }

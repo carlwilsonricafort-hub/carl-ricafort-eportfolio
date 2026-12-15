@@ -153,6 +153,18 @@
       "keyResponsibilities": [
         "Earned the Java (Basic) Certificate, demonstrating proficiency in core Java concepts including classes, data structures, inheritance, and exception handling."
       ]
+    },
+    {
+      "id": "4",
+      "company": "Cisco Networking Academy",
+      "companyWebsite": "",
+      "role": "Cyber Threat Management (Security)",
+      "startDate": "Completed 16 Mar 2025",
+      "endDate": "",
+      "technologies": ["Cybersecurity", "Security Governance", "Network Defense"],
+      "keyResponsibilities": [
+        "Completed Cisco Networking Academy coursework covering cyber threat management, security governance, and network defense fundamentals."
+      ]
     }
   ],
   "education": [

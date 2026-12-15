@@ -22,6 +22,7 @@ import { Avatar } from "@/components/ui/avatar";
 import ServicesSection from "@/components/ui/services";
 import Image from "next/image";
 import { GoogleDriveIcon } from "@/components/ui/google-drive-icon";
+import { RoleTypewriter } from "@/components/ui/roleTypewriter";
 import { isDriveLink } from "@/lib/utils";
 
 function DriveWatchButton({ href }: { href: string }) {
@@ -100,11 +101,7 @@ export default async function Home() {
                 className="mx-auto aspect-square overflow-hidden object-cover object-center rounded-full"
               />
             </div>
-            {data.personalInfo.title && (
-              <p className="mt-3 text-center text-base md:text-lg font-medium text-muted-foreground">
-                {data.personalInfo.title}
-              </p>
-            )}
+            <RoleTypewriter />
           </div>
           <div className="w-full lg:w-2/3 space-y-4">
             <div className="hero-enter hero-delay-100 space-y-2">
