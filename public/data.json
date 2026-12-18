@@ -67,7 +67,16 @@
     "frontend": ["HTML/CSS", "JavaScript", "jQuery", "AJAX"],
     "backend": ["PHP", "CodeIgniter 4", "Python", "C#", "Java", "REST APIs"],
     "databases": ["SQL", "MySQL"],
-    "tools": ["Git", "VS Code", "XAMPP"]
+    "tools": ["Git", "VS Code", "XAMPP"],
+    "itSupport": [
+      "PC Troubleshooting",
+      "Windows OS",
+      "Networking Basics",
+      "Hardware Setup",
+      "System Diagnostics",
+      "End-User Support",
+      "Cybersecurity Basics"
+    ]
   },
   "projects": [
     {

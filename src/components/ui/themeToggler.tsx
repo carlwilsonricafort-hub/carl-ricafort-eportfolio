@@ -18,7 +18,16 @@ export default function ThemeToggler() {
   const [globalTheme, setGlobalTheme] = useState<string>('');
 
   useEffect(() => {
-    setGlobalTheme(() => localStorage.getItem('globalTheme') || 'light');
+    const syncTheme = () => {
+      setGlobalTheme(localStorage.getItem('globalTheme') || 'light');
+    };
+    syncTheme();
+    window.addEventListener('theme-change', syncTheme);
+    window.addEventListener('storage', syncTheme);
+    return () => {
+      window.removeEventListener('theme-change', syncTheme);
+      window.removeEventListener('storage', syncTheme);
+    };
   }, []);
 
   const toggleDarkTheme = (event: MouseEvent<HTMLButtonElement>) => {
@@ -27,6 +36,7 @@ export default function ThemeToggler() {
       localStorage.setItem('globalTheme', newTheme);
       document.body.classList.toggle('dark', newTheme === 'dark');
       setGlobalTheme(newTheme);
+      window.dispatchEvent(new Event('theme-change'));
     };
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -79,7 +89,12 @@ export default function ThemeToggler() {
   }, [globalTheme]);
 
   return (
-    <button onClick={toggleDarkTheme} className="mb text-gray-350">
+    <button
+      type="button"
+      onClick={toggleDarkTheme}
+      aria-label={globalTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-zinc-500"
+    >
       {globalTheme === 'dark' ? <SunIcon /> : <MoonIcon />}
     </button>
   );

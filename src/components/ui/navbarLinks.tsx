@@ -35,6 +35,15 @@ export function NavbarLinks({ links }: NavbarLinksProps) {
     if (sectionIds.length === 0) return;
 
     let rafId: number | null = null;
+    const homeEl = document.getElementById("home");
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) {
+      setActiveId("");
+      return;
+    }
 
     const computeActiveSection = () => {
       rafId = null;
@@ -44,16 +53,6 @@ export function NavbarLinks({ links }: NavbarLinksProps) {
         return;
       }
 
-      const elements = sectionIds
-        .map((id) => document.getElementById(id))
-        .filter((el): el is HTMLElement => el !== null);
-
-      if (elements.length === 0) {
-        setActiveId("");
-        return;
-      }
-
-      const homeEl = document.getElementById("home");
       if (homeEl) {
         const homeRect = homeEl.getBoundingClientRect();
         const firstRect = elements[0].getBoundingClientRect();

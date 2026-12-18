@@ -57,6 +57,7 @@ export interface Skills {
   backend: string[];
   databases: string[];
   tools: string[];
+  itSupport?: string[];
 }
 
 export interface Project {

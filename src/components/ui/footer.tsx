@@ -6,12 +6,13 @@ export default async function Footer() {
   const data = await getJSONData();
   const footer = data.footer;
   const links = [
-    { label: "Resume", href: "/resume.pdf" },
-    { label: "GitHub", href: data.contactInfo.github },
-    { label: "LinkedIn", href: data.contactInfo.linkedin },
+    { label: "Resume", href: "/resume.pdf", external: true },
+    { label: "GitHub", href: data.contactInfo.github, external: true },
+    { label: "LinkedIn", href: data.contactInfo.linkedin, external: true },
     {
       label: "Email",
       href: data.contactInfo.email ? `mailto:${data.contactInfo.email}` : "",
+      external: false,
     },
   ].filter((link) => link.href);
 
@@ -33,6 +34,8 @@ export default async function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
                   prefetch={false}
                   className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >

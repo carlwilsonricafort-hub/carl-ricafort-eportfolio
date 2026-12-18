@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,12 +17,12 @@ import {
   LinkedInLogoIcon,
   GlobeIcon,
 } from "@radix-ui/react-icons";
-import { Avatar } from "@/components/ui/avatar";
 import ServicesSection from "@/components/ui/services";
 import Image from "next/image";
 import { GoogleDriveIcon } from "@/components/ui/google-drive-icon";
 import { RoleTypewriter } from "@/components/ui/roleTypewriter";
 import { ScrollReveal } from "@/components/ui/scrollReveal";
+import { SkillCategoryIcon, SkillIcon } from "@/components/ui/skill-icons";
 import { isDriveLink } from "@/lib/utils";
 
 function DriveWatchButton({ href }: { href: string }) {
@@ -58,23 +57,27 @@ export default async function Home() {
       label: "Resume",
       icon: FileTextIcon,
       prefetch: false,
+      external: true,
     },
     {
       href: data.contactInfo.github,
       label: "GitHub",
       icon: GitHubLogoIcon,
       prefetch: false,
+      external: true,
     },
     {
       href: data.contactInfo.linkedin,
       label: "LinkedIn",
       icon: LinkedInLogoIcon,
       prefetch: false,
+      external: true,
     },
     {
       href: `mailto:${data.contactInfo.email}`,
       label: "Email",
       icon: EnvelopeClosedIcon,
+      external: false,
     },
   ];
   const skillGroups = [
@@ -82,6 +85,7 @@ export default async function Home() {
     { name: "Backend", items: data.skills.backend },
     { name: "Databases", items: data.skills.databases },
     { name: "Tools", items: data.skills.tools },
+    { name: "IT Support", items: data.skills.itSupport ?? [] },
   ].filter((group) => group.items.length > 0);
 
   return (
@@ -98,6 +102,8 @@ export default async function Home() {
                 src="/assets/profile.png"
                 width={280}
                 height={280}
+                sizes="(max-width: 1024px) 50vw, 280px"
+                priority
                 alt="Carl Wilson U. Ricafort"
                 className="mx-auto aspect-square overflow-hidden object-cover object-center rounded-full"
               />
@@ -128,6 +134,8 @@ export default async function Home() {
                     key={item.label}
                     href={item.href}
                     prefetch={item.prefetch}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
                     className="group inline-flex items-center gap-2 rounded-sm text-base font-medium text-muted-foreground transition-colors duration-200 hover-brighten focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 focus-visible:ring-offset-background dark:focus-visible:ring-zinc-500"
                   >
                     <Icon className="link-icon-lift h-5 w-5" />
@@ -202,6 +210,7 @@ export default async function Home() {
                     alt={`${project.title} cover`}
                     height={200}
                     width={300}
+                    sizes="(max-width: 1024px) 100vw, 33vw"
                     className="rounded-md object-cover"
                   />
                 </div>
@@ -227,20 +236,35 @@ export default async function Home() {
                       <DriveWatchButton href={project.live_url} />
                     )}
                     {project.live_url && !isDriveLink(project.live_url) && (
-                      <Link href={project.live_url} prefetch={false}>
-                        <Button size="sm" className="transition-colors duration-200">
+                      <Button asChild size="sm" className="transition-colors duration-200">
+                        <Link
+                          href={project.live_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          prefetch={false}
+                        >
                           <GlobeIcon className="h-3 w-3 mr-2" />
                           Live Demo
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
                     )}
                     {project.code_repo_url && (
-                      <Link href={project.code_repo_url} prefetch={false}>
-                        <Button size="sm" variant="outline" className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600">
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="transition-colors duration-200 hover:border-zinc-400 dark:hover:border-zinc-600"
+                      >
+                        <Link
+                          href={project.code_repo_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          prefetch={false}
+                        >
                           <GitHubLogoIcon className="h-3 w-3 mr-2" />
                           Open Repository
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
                     )}
                     {project.video_link && (
                       <DriveWatchButton href={project.video_link} />
@@ -271,21 +295,36 @@ export default async function Home() {
           <ScrollReveal>
             <h2 className="font-bold text-3xl md:text-5xl mb-12">Skills</h2>
             <div className="grid gap-6 md:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.name}
-                  className="space-y-3 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none"
-                >
-                  <h3 className="text-xl font-medium">{group.name}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <Badge key={skill} variant="secondary">
-                        {skill}
-                      </Badge>
-                    ))}
+              {skillGroups.map((group, index) => {
+                const isLastOdd =
+                  skillGroups.length % 2 === 1 &&
+                  index === skillGroups.length - 1;
+                return (
+                  <div
+                    key={group.name}
+                    className={`space-y-4 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none ${
+                      isLastOdd ? "md:col-span-2" : ""
+                    }`}
+                  >
+                    <h3 className="flex items-center gap-2.5 text-xl font-medium">
+                      <SkillCategoryIcon name={group.name} />
+                      <span>{group.name}</span>
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <Badge
+                          key={skill}
+                          variant="secondary"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium"
+                        >
+                          <SkillIcon name={skill} />
+                          <span>{skill}</span>
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </ScrollReveal>
         </section>
@@ -305,22 +344,28 @@ export default async function Home() {
             <div key={exp.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
               <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50" />
 
-              <h4 className="text-xl font-medium">
+              <h3 className="text-xl font-medium">
                 {exp.role} @
                 {exp.companyWebsite ? (
-                  <Link href={exp.companyWebsite} className="ml-2 text-primary">
+                  <Link
+                    href={exp.companyWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    prefetch={false}
+                    className="ml-2 text-primary"
+                  >
                     {exp.company}
                   </Link>
                 ) : (
                   <span className="ml-2">{exp.company}</span>
                 )}
-              </h4>
+              </h3>
               <div className="text-gray-500 dark:text-gray-400">
                 {exp.startDate}
                 {exp.endDate && ` - ${exp.endDate}`}
               </div>
               <div className="mt-2">
-                <h6 className="font-medium">Details:</h6>
+                <p className="font-medium">Details:</p>
                 <ul className="text-gray-500 text-sm list-disc pl-4">
                   {exp.keyResponsibilities.map((resp) => (
                     <li key={resp}>{resp}</li>
@@ -345,8 +390,8 @@ export default async function Home() {
             <div key={ed.id} className="relative grid gap-1 rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 motion-reduce:transform-none">
               <div className="aspect-square w-3 bg-gray-900 rounded-full absolute left-0 translate-x-[-29.5px] z-10 top-2 dark:bg-gray-50" />
 
-              <h4 className="text-xl font-medium">{ed.degree}</h4>
-              <h5 className="font-medium">{ed.institution}</h5>
+              <h3 className="text-xl font-medium">{ed.degree}</h3>
+              <p className="font-medium">{ed.institution}</p>
               <div className="text-gray-500 dark:text-gray-400">
                 {ed.startDate} - {ed.endDate}
               </div>
@@ -378,18 +423,19 @@ export default async function Home() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {data.testimonials.map((t) => (
                 <Card className="p-6 text-left" key={t.id}>
-                  <blockquote className="font-medium lg:text-og">
+                  <blockquote className="font-medium lg:text-lg">
                     &ldquo;{t.feedback}.&rdquo;
                   </blockquote>
                   <div className="mt-4 flex items-center gap-3">
-                    <Avatar>
+                    <div className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full">
                       <Image
                         height={50}
                         width={50}
-                        alt="testimonial avatar"
+                        sizes="40px"
+                        alt={`${t.name} avatar`}
                         src={t.avatar}
                       />
-                    </Avatar>
+                    </div>
                     <div>
                       <div className="font-semibold">{t.name}</div>
                       <div className="text-sm text-gray-500 dark:text-gray-400">

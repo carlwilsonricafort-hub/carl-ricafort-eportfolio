@@ -1,5 +1,6 @@
 import path from "path";
 import fs from "fs";
+import { cache } from "react";
 import { Data } from "@/types/data";
 import { BlogMetadata } from "@/types/blog";
 
@@ -13,15 +14,19 @@ function isBlogHeaderData(data: any): data is BlogMetadata {
   );
 }
 
-export async function getJSONData(): Promise<Data> {
+export const getJSONData = cache(async (): Promise<Data> => {
   const filePath = path.join(process.cwd(), "public", "data.json");
   const file = fs.readFileSync(filePath, "utf-8");
 
   return JSON.parse(file);
-}
+});
 
-export async function getBlogPosts(): Promise<BlogMetadata[]> {
+export const getBlogPosts = cache(async (): Promise<BlogMetadata[]> => {
   const contentDirPath = path.join(process.cwd(), "src/app/blogs");
+  if (!fs.existsSync(contentDirPath)) {
+    return [];
+  }
+
   const postDirs = fs
     .readdirSync(contentDirPath, { withFileTypes: true })
     .filter((dir) => dir.isDirectory())
@@ -29,7 +34,6 @@ export async function getBlogPosts(): Promise<BlogMetadata[]> {
 
   const blogs = await Promise.all(
     postDirs.map(async (postDir) => {
-      console.log(`@/app/blogs/${postDir}/page.tsx`);
       const { metadata } = await import(`@/app/blogs/${postDir}/page.mdx`);
 
       if (isBlogHeaderData(metadata)) {
@@ -41,4 +45,4 @@ export async function getBlogPosts(): Promise<BlogMetadata[]> {
   );
 
   return blogs;
-}
+});
