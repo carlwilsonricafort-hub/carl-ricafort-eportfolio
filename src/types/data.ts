@@ -116,7 +116,7 @@ export interface ServiceOffering {
 
 export interface ServiceItem {
   id: string;
-  number: string;
+  number?: string;
   title: string;
   subtitle: string;
   included: string[];

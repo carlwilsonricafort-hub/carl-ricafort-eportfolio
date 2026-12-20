@@ -205,86 +205,113 @@
   "services": [
     {
       "id": "web-apps-portals",
-      "number": "01 / 03",
-      "title": "Beginner Web Apps & Portals",
-      "subtitle": "Simple websites, CRUD forms, and basic web tools",
+      "title": "Web Apps & Portals",
+      "subtitle": "Responsive websites, CRUD dashboards, and interactive web tools",
       "included": [
         "Clean responsive layout",
-        "Basic form validation",
-        "Clear folder/code structure",
-        "Easy-to-follow walkthrough"
+        "Form validation & clear UX",
+        "Organized, maintainable code",
+        "Clear setup walkthrough"
       ],
       "offerings": [
         {
           "id": "static-showcase-pages",
-          "title": "Simple Static / Showcase Pages",
-          "details": "HTML, CSS, JS"
+          "title": "Static & Showcase Websites",
+          "details": "HTML, CSS, JavaScript"
         },
         {
           "id": "basic-crud-portal-apps",
-          "title": "Basic CRUD & Portal Apps",
+          "title": "CRUD & Management Portals",
           "details": "PHP, MySQL, CodeIgniter 4"
         },
         {
           "id": "auth-sandbox-flow-demos",
-          "title": "Auth & Sandbox Flow Demos",
-          "details": "Login/session or sandbox payment flows"
+          "title": "Auth & Payment Integrations",
+          "details": "Google OAuth 2.0, PayPal Sandbox"
         }
       ]
     },
     {
       "id": "scripts-data-helpers",
-      "number": "02 / 03",
-      "title": "Basic Scripts & Data Helpers",
-      "subtitle": "Small scripts and simple charts for everyday tasks",
+      "title": "Scripts & Data Helpers",
+      "subtitle": "Focused scripts, automation utilities, and clean data visualizations",
       "included": [
-        "Beginner-friendly code",
-        "Basic error handling",
-        "Clear input/output notes",
-        "Tested with sample data"
+        "Readable, well-structured code",
+        "Input & error handling",
+        "Clear usage documentation",
+        "Verified with sample datasets"
       ],
       "offerings": [
         {
           "id": "data-cleanup-basic-charts",
-          "title": "Data Cleanup & Basic Charts",
+          "title": "Data Cleanup & Visual Charts",
           "details": "Python, Pandas, Matplotlib"
         },
         {
           "id": "ajax-form-helpers",
-          "title": "AJAX / Form Helpers",
-          "details": "jQuery, JSON/REST basics"
+          "title": "AJAX & Form Utilities",
+          "details": "jQuery, JSON & REST APIs"
         },
         {
           "id": "simple-record-report-exporters",
-          "title": "Simple Record & Report Exporters"
+          "title": "Record & Report Exporters",
+          "details": "CSV & structured report scripts"
         }
       ]
     },
     {
       "id": "prototypes-ui-builds",
-      "number": "03 / 03",
-      "title": "Beginner Prototypes & UI Builds",
-      "subtitle": "Small interactive prototypes and learning projects",
+      "title": "Prototypes & UI Builds",
+      "subtitle": "Interactive web interfaces, 2D game prototypes, and academic builds",
       "included": [
-        "Working prototype",
-        "Basic controls/navigation",
-        "Honest beginner scope",
-        "Source files included"
+        "Working interactive build",
+        "Smooth controls & navigation",
+        "Clear, realistic scope",
+        "Complete source files included"
       ],
       "offerings": [
         {
           "id": "2d-game-prototypes",
           "title": "2D Game Prototypes",
-          "details": "Unity, C# basics"
+          "details": "Unity, C#, NavMesh"
         },
         {
           "id": "ui-component-layouts",
-          "title": "UI & Component Layouts",
-          "details": "Tailwind / clean CSS"
+          "title": "Responsive UI Layouts",
+          "details": "Tailwind CSS, modern CSS"
         },
         {
           "id": "small-student-capstone-helpers",
-          "title": "Small Student / Capstone Helpers"
+          "title": "Academic & Capstone Helpers",
+          "details": "Feature builds & QA testing"
+        }
+      ]
+    },
+    {
+      "id": "it-support-setup",
+      "title": "IT Support & Setup",
+      "subtitle": "Practical PC troubleshooting, OS setup, and everyday technical support",
+      "included": [
+        "Step-by-step diagnostics",
+        "Safe backup & setup checks",
+        "Clear root-cause summary",
+        "Post-fix verification"
+      ],
+      "offerings": [
+        {
+          "id": "pc-troubleshooting-diagnostics",
+          "title": "PC Troubleshooting & Diagnostics",
+          "details": "Hardware, OS & slow-PC fixes"
+        },
+        {
+          "id": "windows-os-software-setup",
+          "title": "Windows OS & Software Setup",
+          "details": "Clean installs, drivers & updates"
+        },
+        {
+          "id": "network-wifi-setup",
+          "title": "Basic Network & Wi-Fi Setup",
+          "details": "LAN, router & connectivity checks"
         }
       ]
     }

@@ -120,8 +120,8 @@ export default function ServicesSection({
         <div className="mb-12 space-y-3">
         <h2 className="font-bold text-3xl md:text-5xl">Services</h2>
         <p className="max-w-2xl text-base text-gray-500 dark:text-gray-400">
-          Practical, beginner-scoped builds and helpers for small projects,
-          student work, and everyday tasks.
+          Practical web builds, scripts, prototypes, and IT support tailored for
+          small projects, teams, and everyday tech needs.
         </p>
       </div>
 
@@ -137,9 +137,6 @@ export default function ServicesSection({
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                    {service.number}
-                  </p>
                   <h3 className="text-xl md:text-2xl font-semibold text-foreground">
                     {service.title}
                   </h3>

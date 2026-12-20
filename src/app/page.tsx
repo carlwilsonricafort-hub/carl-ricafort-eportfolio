@@ -11,7 +11,6 @@ import {
 import { getBlogPosts, getJSONData } from "@/lib/serverUtils";
 import Link from "next/link";
 import {
-  EnvelopeClosedIcon,
   FileTextIcon,
   GitHubLogoIcon,
   LinkedInLogoIcon,
@@ -23,6 +22,7 @@ import { GoogleDriveIcon } from "@/components/ui/google-drive-icon";
 import { RoleTypewriter } from "@/components/ui/roleTypewriter";
 import { ScrollReveal } from "@/components/ui/scrollReveal";
 import { SkillCategoryIcon, SkillIcon } from "@/components/ui/skill-icons";
+import { EmailHoverAction } from "@/components/ui/copy-email-button";
 import { isDriveLink } from "@/lib/utils";
 
 function DriveWatchButton({ href }: { href: string }) {
@@ -72,12 +72,6 @@ export default async function Home() {
       icon: LinkedInLogoIcon,
       prefetch: false,
       external: true,
-    },
-    {
-      href: `mailto:${data.contactInfo.email}`,
-      label: "Email",
-      icon: EnvelopeClosedIcon,
-      external: false,
     },
   ];
   const skillGroups = [
@@ -143,6 +137,9 @@ export default async function Home() {
                   </Link>
                 );
               })}
+              {data.contactInfo.email && (
+                <EmailHoverAction email={data.contactInfo.email} variant="hero" />
+              )}
             </div>
           </div>
         </div>

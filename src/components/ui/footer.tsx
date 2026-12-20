@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { getJSONData } from "@/lib/serverUtils";
+import { EmailHoverAction } from "@/components/ui/copy-email-button";
 
 export default async function Footer() {
   const data = await getJSONData();
@@ -9,11 +10,6 @@ export default async function Footer() {
     { label: "Resume", href: "/resume.pdf", external: true },
     { label: "GitHub", href: data.contactInfo.github, external: true },
     { label: "LinkedIn", href: data.contactInfo.linkedin, external: true },
-    {
-      label: "Email",
-      href: data.contactInfo.email ? `mailto:${data.contactInfo.email}` : "",
-      external: false,
-    },
   ].filter((link) => link.href);
 
   return (
@@ -42,6 +38,12 @@ export default async function Footer() {
                   {link.label}
                 </Link>
               ))}
+              {data.contactInfo.email && (
+                <EmailHoverAction
+                  email={data.contactInfo.email}
+                  variant="footer"
+                />
+              )}
             </nav>
           )}
         </div>
